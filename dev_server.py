@@ -46,6 +46,8 @@ class RangeHTTPRequestHandler(BaseHTTPRequestHandler):
         if not mime_type:
             if filepath.endswith('.mp3'):
                 mime_type = 'audio/mpeg'
+            elif filepath.endswith('.webp'):
+                mime_type = 'image/webp'
             elif filepath.endswith('.js'):
                 mime_type = 'application/javascript'
             elif filepath.endswith('.css'):

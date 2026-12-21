@@ -16,7 +16,7 @@
       durationSec: 230,
       audioUrl: 'assets/featured_experience.mp3',
       desc: 'An intensely intimate, breathtaking sensual experience crafted for deep physical relaxation and sweet surrender.',
-      artwork: 'assets/tum_aa_gaye.jpg',
+      artwork: 'assets/tum_aa_gaye.webp',
       color: '#E51B32',
       tag: 'Featured Master'
     },
@@ -28,7 +28,7 @@
       durationSec: 459,
       audioUrl: 'assets/stories/after_class.mp3',
       desc: 'Locked inside a quiet office after class, dim light and hushed breaths melt into slow, unhurried closeness.',
-      artwork: 'assets/stories/after_class.png',
+      artwork: 'assets/stories/after_class.webp',
       color: '#C4142D',
       tag: 'English Story'
     },
@@ -40,7 +40,7 @@
       durationSec: 488,
       audioUrl: 'assets/stories/akele_mein.mp3',
       desc: 'A tender midnight arrival for lonely hours, blending whispered closeness with warm comfort until sleep settles.',
-      artwork: 'assets/stories/akele_mein.png',
+      artwork: 'assets/stories/akele_mein.webp',
       color: '#E51B32',
       tag: 'Midnight'
     },
@@ -52,7 +52,7 @@
       durationSec: 485,
       audioUrl: 'assets/stories/baarish_mein_bheegi_raat.mp3',
       desc: 'Rainstorm nights and a sudden blackout draw drenched warmth closer until calm, rain-cooled stillness takes over.',
-      artwork: 'assets/stories/baarish_mein_bheegi_raat.png',
+      artwork: 'assets/stories/baarish_mein_bheegi_raat.webp',
       color: '#8F0D20',
       tag: 'Monsoon'
     },
@@ -64,7 +64,7 @@
       durationSec: 499,
       audioUrl: 'assets/stories/class_ke_baad.mp3',
       desc: 'Behind a closed office door under a soft lamp, lingering restraint gives way to slow, secret intimacy.',
-      artwork: 'assets/stories/class_ke_baad.png',
+      artwork: 'assets/stories/class_ke_baad.webp',
       color: '#FF263F',
       tag: 'Secret'
     },
@@ -76,7 +76,7 @@
       durationSec: 414,
       audioUrl: 'assets/stories/main_yahin_hoon.mp3',
       desc: 'Soft presence right beside you in the quiet, turning solitary silence into warm skin-to-skin comfort.',
-      artwork: 'assets/stories/main_yahin_hoon.png',
+      artwork: 'assets/stories/main_yahin_hoon.webp',
       color: '#C4142D',
       tag: 'Comfort'
     },
@@ -88,7 +88,7 @@
       durationSec: 386,
       audioUrl: 'assets/stories/naughty_call.mp3',
       desc: 'A playful late-evening phone call breaks boredom with teasing whispered cues, slow tension, and soft release.',
-      artwork: 'assets/stories/naughty_call.png',
+      artwork: 'assets/stories/naughty_call.webp',
       color: '#E51B32',
       tag: 'Playful'
     },
@@ -100,7 +100,7 @@
       durationSec: 418,
       audioUrl: 'assets/stories/office_ke_baad_ki_thakaan.mp3',
       desc: 'An open door after a draining workday, gently easing away tiredness into serene, unhurried intimacy.',
-      artwork: 'assets/stories/office_ke_baad_ki_thakaan.png',
+      artwork: 'assets/stories/office_ke_baad_ki_thakaan.webp',
       color: '#8F0D20',
       tag: 'Unwind'
     },
@@ -112,7 +112,7 @@
       durationSec: 423,
       audioUrl: 'assets/stories/raat_ki_phone_call.mp3',
       desc: 'Moonlit bedroom quiet awakens with a late-night ring, leading whispered longing toward breathless relief.',
-      artwork: 'assets/stories/raat_ki_phone_call.png',
+      artwork: 'assets/stories/raat_ki_phone_call.webp',
       color: '#C4142D',
       tag: 'Late Night'
     },
@@ -124,7 +124,7 @@
       durationSec: 508,
       audioUrl: 'assets/stories/shower_mein_sukoon.mp3',
       desc: 'Warm mist fills a steamy bathroom as hot running water and gentle touch wash tension into deep serenity.',
-      artwork: 'assets/stories/shower_mein_sukoon.png',
+      artwork: 'assets/stories/shower_mein_sukoon.webp',
       color: '#650B18',
       tag: 'Steam'
     },
@@ -136,7 +136,7 @@
       durationSec: 508,
       audioUrl: 'assets/stories/sukoon_bhari_subah_ki_garmahat.mp3',
       desc: 'Soft morning sunlight slips beneath the sheets, waking sleepy senses in slow, intimate warmth.',
-      artwork: 'assets/stories/sukoon_bhari_subah_ki_garmahat.png',
+      artwork: 'assets/stories/sukoon_bhari_subah_ki_garmahat.webp',
       color: '#E51B32',
       tag: 'Morning'
     }
@@ -1028,7 +1028,7 @@
 
       card.innerHTML = `
         <div class="card-artwork">
-          <img src="${track.artwork}" alt="${track.title}" loading="lazy" />
+          <img src="${track.artwork}" alt="${track.title}" loading="lazy" decoding="async" />
           <div class="card-overlay-gradient"></div>
           <div class="card-artwork-tags">
             <span class="tag-language">${track.tag || '30 min'}</span>
