@@ -159,3 +159,28 @@ revoke all on function public.sync_user_session(
 grant execute on function public.sync_user_session(
   text, text, boolean, jsonb, text[], text[], jsonb, text, jsonb, boolean
 ) to anon, authenticated;
+
+-- Separate table for audio/story suggestions submitted from the Suggest modal
+create table if not exists public.suggestions (
+  id uuid primary key default gen_random_uuid(),
+  suggestion text not null check (char_length(trim(suggestion)) > 0 and char_length(suggestion) <= 4000),
+  user_email text,
+  current_track text,
+  device_info jsonb not null default '{}'::jsonb,
+  status text not null default 'new',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_suggestions_created_at on public.suggestions (created_at desc);
+
+alter table public.suggestions enable row level security;
+
+revoke all on table public.suggestions from anon, authenticated;
+grant insert on table public.suggestions to anon, authenticated;
+
+drop policy if exists "Allow public insert on suggestions" on public.suggestions;
+create policy "Allow public insert on suggestions"
+on public.suggestions
+for insert
+to anon, authenticated
+with check (char_length(trim(suggestion)) > 0 and char_length(suggestion) <= 4000);

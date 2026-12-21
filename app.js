@@ -1230,14 +1230,61 @@
     elements.suggestModalOverlay.classList.remove('open');
   }
 
-  function handleSuggestSubmit(e) {
+  async function submitSuggestionToSupabase(idea) {
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return false;
+
+    const payload = {
+      suggestion: idea,
+      user_email: state.user && state.user.email ? state.user.email : null,
+      current_track: state.currentTrack ? state.currentTrack.title : null,
+      device_info: {
+        language: navigator.language || 'en',
+        platform: navigator.platform || '',
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+      }
+    };
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/suggestions`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        console.warn('Supabase suggestion save failed:', res.status, errText);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      console.warn('Supabase suggestion error:', err);
+      return false;
+    }
+  }
+
+  async function handleSuggestSubmit(e) {
     e.preventDefault();
     const idea = elements.suggestTextarea.value.trim();
     if (!idea) return;
 
-    elements.suggestTextarea.value = '';
-    closeSuggestModal();
-    showToast('Thank you! Your idea has been sent to our audio creators.');
+    const submitBtn = elements.suggestForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    const saved = await submitSuggestionToSupabase(idea);
+
+    if (submitBtn) submitBtn.disabled = false;
+    if (saved) {
+      elements.suggestTextarea.value = '';
+      closeSuggestModal();
+      showToast('Thank you! Your idea has been sent to our audio creators.');
+    } else {
+      showToast('Could not send right now. Please try again.');
+    }
   }
 
   function openPlaylistDrawer() {
