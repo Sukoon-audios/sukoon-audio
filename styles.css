@@ -53,6 +53,8 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   background-color: var(--bg-deep-black);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -60,7 +62,9 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-deep-black);
   min-height: 100vh;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   position: relative;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -182,6 +186,9 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .container {
@@ -1867,7 +1874,8 @@ body {
   }
 
   .cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .support-glass-card {
@@ -1914,19 +1922,24 @@ body {
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 16px;
+    padding: 0 12px;
   }
 
   .site-header {
     top: 10px;
     padding: 0 10px;
     margin-bottom: 24px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .nav-glass-bar {
+    width: 100%;
+    max-width: 100%;
     border-radius: var(--radius-full);
     padding: 7px 10px;
     gap: 6px;
+    overflow: hidden;
   }
 
   .brand-container {
@@ -2094,16 +2107,86 @@ body {
   }
 
   .cards-grid {
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .audio-glass-card {
-    padding: 18px;
-    border-radius: var(--radius-lg);
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .card-artwork {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+  }
+
+  .card-artwork-tags {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+
+  .tag-language {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    max-width: calc(100% - 30px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-card-fav {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .btn-card-fav svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .btn-card-play {
+    width: 34px;
+    height: 34px;
+    bottom: 7px;
+    right: 7px;
+  }
+
+  .btn-card-play svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .card-meta-line {
+    font-size: 0.66rem;
+    gap: 4px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .card-voice-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .card-title {
-    font-size: 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-description {
+    font-size: 0.72rem;
+    line-height: 1.38;
   }
 
   .support-glass-card {
