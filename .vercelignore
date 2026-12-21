@@ -1,0 +1,12 @@
+dev_server.py
+supabase_schema.sql
+netlify.toml
+README.md
+.gitattributes
+.netlify
+__pycache__
+*.pyc
+.git
+.gitignore
+.DS_Store
+Thumbs.db
