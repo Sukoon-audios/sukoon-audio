@@ -558,6 +558,33 @@ body {
   color: #FFFFFF;
 }
 
+.hero-fav-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-fav-btn:hover {
+  color: #FFFFFF;
+  background: rgba(229, 27, 50, 0.35);
+  border-color: rgba(255, 38, 63, 0.45);
+  transform: scale(1.06);
+}
+
+.hero-fav-btn.active-favorite {
+  color: var(--hot-red-glow);
+  background: rgba(229, 27, 50, 0.4);
+  border-color: rgba(255, 38, 63, 0.55);
+}
+
 /* Card Content & Controls */
 .hero-player-content {
   display: flex;
