@@ -22,7 +22,7 @@ class SukoonAudioEngine {
     this.onTrackEnded = null;
     this.onBufferingChange = null;
     this.preloadedUrls = new Set();
-    this.playbackRate = 0.8;
+    this.playbackRate = 1.0;
 
     // Seek synchronization state
     this.isSeeking = false;
