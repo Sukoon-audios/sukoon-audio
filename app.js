@@ -232,6 +232,7 @@
         if (data && Array.isArray(data.playlist_ids) && !syncPlaylist && !data.is_new) {
           const validServerIds = data.playlist_ids.filter(id => AUDIO_CATALOG.some(t => t.id === id));
           state.playlist = validServerIds;
+          saveSessionLocally();
           updatePlaylistCount();
           updateFavButtons();
           if (elements.playlistDrawerOverlay && elements.playlistDrawerOverlay.classList.contains('open')) {
@@ -349,8 +350,46 @@
     btnAgeReverify: document.getElementById('btnAgeReverify')
   };
 
+  // --- SESSION PERSISTENCE ---
+  const STORAGE_KEYS = {
+    USER_EMAIL: 'sukoon_user_email',
+    PLAYLIST: 'sukoon_user_playlist'
+  };
+
+  function saveSessionLocally() {
+    try {
+      if (state.user && state.user.email) {
+        localStorage.setItem(STORAGE_KEYS.USER_EMAIL, state.user.email);
+        localStorage.setItem(STORAGE_KEYS.PLAYLIST, JSON.stringify(state.playlist));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.USER_EMAIL);
+        localStorage.removeItem(STORAGE_KEYS.PLAYLIST);
+      }
+    } catch (e) {}
+  }
+
+  function restoreSessionLocally() {
+    try {
+      const savedEmail = (localStorage.getItem(STORAGE_KEYS.USER_EMAIL) || '').trim().toLowerCase();
+      if (!savedEmail || !savedEmail.includes('@')) return false;
+
+      state.user = { email: savedEmail };
+      const rawPlaylist = localStorage.getItem(STORAGE_KEYS.PLAYLIST);
+      if (rawPlaylist) {
+        const parsed = JSON.parse(rawPlaylist);
+        if (Array.isArray(parsed)) {
+          state.playlist = parsed.filter(id => AUDIO_CATALOG.some(t => t.id === id));
+        }
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // --- INITIALIZATION ---
   function init() {
+    const hasSavedSession = restoreSessionLocally();
     engine.currentTrack = state.currentTrack;
     engine.duration = state.currentTrack.durationSec || 229;
     bindEvents();
@@ -359,8 +398,13 @@
     renderLibraryGrid();
     updateAuthUI();
     updatePlaylistCount();
+    updateFavButtons();
     updateNavButtonsState();
     initWaveformCanvas();
+
+    if (hasSavedSession) {
+      syncUserToSupabase({ syncPlaylist: false });
+    }
   }
 
   // Check Age Gate on Launch
@@ -929,8 +973,9 @@
     const email = elements.loginEmailInput.value.trim().toLowerCase();
     if (!email) return;
 
-    // Authenticate user
+    // Authenticate user & persist across reloads / browser restarts
     state.user = { email: email };
+    saveSessionLocally();
     updateAuthUI();
     closeLoginModal();
     showToast(`Welcome, ${email.split('@')[0]}!`);
@@ -951,7 +996,11 @@
 
   function handleLogout() {
     state.user = null;
+    state.playlist = [];
+    saveSessionLocally();
     updateAuthUI();
+    updatePlaylistCount();
+    updateFavButtons();
     closeProfileDrawer();
     engine.pauseTrack();
     elements.stickyPlayerBar.classList.remove('visible');
@@ -987,6 +1036,7 @@
     if (!state.user) {
       state.playlistEditedBeforeLogin = true;
     } else {
+      saveSessionLocally();
       syncUserToSupabase({ syncPlaylist: true });
     }
     updatePlaylistCount();
