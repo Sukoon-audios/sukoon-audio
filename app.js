@@ -149,7 +149,7 @@
   // --- STATE ---
   const state = {
     user: null, // null = logged-out, { email: '...' } = logged-in
-    playlist: ['akele-mein', 'shower-mein-sukoon'], // pre-saved favorites
+    playlist: [], // start with empty playlist so all cards show matching outline hearts
     playlistEditedBeforeLogin: false,
     history: [],
     currentTrack: AUDIO_CATALOG[0],
@@ -1012,7 +1012,12 @@
     // Update library cards
     document.querySelectorAll('.btn-card-fav').forEach(btn => {
       const id = btn.dataset.id;
-      btn.classList.toggle('favorited', state.playlist.includes(id));
+      const isFav = state.playlist.includes(id);
+      btn.classList.toggle('favorited', isFav);
+      const svg = btn.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('fill', isFav ? 'currentColor' : 'none');
+      }
     });
   }
 
