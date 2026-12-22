@@ -725,6 +725,7 @@
       elements.btnAgeEnter.addEventListener('click', () => {
         sessionStorage.setItem('sukoon_age_verified', 'true');
         elements.ageGateOverlay.classList.add('hidden');
+        engine.preloadTrack(state.currentTrack);
       });
     }
 
@@ -848,11 +849,35 @@
       openPlaylistDrawer();
     });
 
+    let nextPreloadTimer = null;
+
     // Audio Engine Callbacks
     engine.onStateChange = (isPlaying, track) => {
       state.isPlaying = isPlaying;
       updatePlaybackUI(isPlaying, track);
       updateNavButtonsState();
+
+      if (nextPreloadTimer) {
+        clearTimeout(nextPreloadTimer);
+        nextPreloadTimer = null;
+      }
+      if (isPlaying) {
+        nextPreloadTimer = setTimeout(() => {
+          const { index, queue } = getCurrentTrackIndex();
+          if (index >= 0 && index + 1 < queue.length) {
+            engine.preloadTrack(queue[index + 1]);
+          }
+        }, 2000);
+      }
+    };
+
+    engine.onBufferingChange = (isBuffering) => {
+      if (!elements.heroPlayLabel) return;
+      if (isBuffering && state.isPlaying) {
+        elements.heroPlayLabel.textContent = 'Buffering...';
+      } else {
+        elements.heroPlayLabel.textContent = state.isPlaying ? 'Pause Experience' : 'Play Experience';
+      }
     };
 
     engine.onTimeUpdate = (curr, total) => {
@@ -873,6 +898,7 @@
     if (!state.user) {
       // User is logged-out: GATE PLAYBACK & SHOW GLASS LOGIN MODAL
       state.pendingPlayTrack = track;
+      engine.preloadTrack(track);
       openLoginModal();
       return;
     }

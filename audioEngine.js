@@ -20,6 +20,8 @@ class SukoonAudioEngine {
     this.onTimeUpdate = null;
     this.onStateChange = null;
     this.onTrackEnded = null;
+    this.onBufferingChange = null;
+    this.preloadedUrls = new Set();
 
     // Seek synchronization state
     this.isSeeking = false;
@@ -41,6 +43,16 @@ class SukoonAudioEngine {
     return Number.isFinite(this.duration) && this.duration > 0 ? this.duration : 229;
   }
 
+  preloadTrack(track) {
+    if (!track || !track.audioUrl || this.preloadedUrls.has(track.audioUrl)) {
+      return;
+    }
+    this.preloadedUrls.add(track.audioUrl);
+    fetch(track.audioUrl, {
+      headers: { Range: 'bytes=0-524287' }
+    }).catch(() => {});
+  }
+
   ensureContext() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -57,6 +69,7 @@ class SukoonAudioEngine {
 
       // Create audio element for real audio tracks
       this.audioElement = new Audio();
+      this.audioElement.preload = 'auto';
       this.audioElement.crossOrigin = 'anonymous';
 
       try {
@@ -110,6 +123,24 @@ class SukoonAudioEngine {
         }
       });
 
+      this.audioElement.addEventListener('waiting', () => {
+        if (this.isPlaying && this.onBufferingChange) {
+          this.onBufferingChange(true);
+        }
+      });
+
+      this.audioElement.addEventListener('playing', () => {
+        if (this.onBufferingChange) {
+          this.onBufferingChange(false);
+        }
+      });
+
+      this.audioElement.addEventListener('canplay', () => {
+        if (this.onBufferingChange) {
+          this.onBufferingChange(false);
+        }
+      });
+
       this.audioElement.addEventListener('ended', () => {
         this.pauseTrack();
         this.currentTime = 0;
@@ -156,7 +187,11 @@ class SukoonAudioEngine {
       }
 
       this.duration = track.durationSec || 229;
+      if (this.onBufferingChange && this.audioElement.readyState < 3) {
+        this.onBufferingChange(true);
+      }
       this.audioElement.play().catch(err => {
+        if (this.onBufferingChange) this.onBufferingChange(false);
         console.warn('Playback play request intercepted:', err);
       });
 
