@@ -22,6 +22,7 @@ class SukoonAudioEngine {
     this.onTrackEnded = null;
     this.onBufferingChange = null;
     this.preloadedUrls = new Set();
+    this.playbackRate = 0.5;
 
     // Seek synchronization state
     this.isSeeking = false;
@@ -71,6 +72,7 @@ class SukoonAudioEngine {
       this.audioElement = new Audio();
       this.audioElement.preload = 'auto';
       this.audioElement.crossOrigin = 'anonymous';
+      this.applyPlaybackRate();
 
       try {
         this.mediaSource = this.ctx.createMediaElementSource(this.audioElement);
@@ -95,12 +97,17 @@ class SukoonAudioEngine {
       });
 
       this.audioElement.addEventListener('loadedmetadata', () => {
+        this.applyPlaybackRate();
         if (Number.isFinite(this.audioElement.duration) && this.audioElement.duration > 0) {
           this.duration = this.audioElement.duration;
           if (this.onTimeUpdate) {
             this.onTimeUpdate(this.currentTime, this.duration);
           }
         }
+      });
+
+      this.audioElement.addEventListener('play', () => {
+        this.applyPlaybackRate();
       });
 
       this.audioElement.addEventListener('timeupdate', () => {
@@ -158,6 +165,21 @@ class SukoonAudioEngine {
     }
   }
 
+  applyPlaybackRate() {
+    if (!this.audioElement) return;
+    this.audioElement.defaultPlaybackRate = this.playbackRate;
+    this.audioElement.playbackRate = this.playbackRate;
+    if ('preservesPitch' in this.audioElement) {
+      this.audioElement.preservesPitch = true;
+    }
+    if ('mozPreservesPitch' in this.audioElement) {
+      this.audioElement.mozPreservesPitch = true;
+    }
+    if ('webkitPreservesPitch' in this.audioElement) {
+      this.audioElement.webkitPreservesPitch = true;
+    }
+  }
+
   playTrack(track) {
     this.ensureContext();
     const isDifferentTrack =
@@ -180,6 +202,7 @@ class SukoonAudioEngine {
         this.lastSeekTimestamp = 0;
         this.loadedTrackId = track.id;
         this.audioElement.src = track.audioUrl;
+        this.applyPlaybackRate();
         this.audioElement.currentTime = this.currentTime > 0 ? this.currentTime : 0;
         if (this.onTimeUpdate) {
           this.onTimeUpdate(this.currentTime, track.durationSec || 229);
@@ -187,6 +210,7 @@ class SukoonAudioEngine {
       }
 
       this.duration = track.durationSec || 229;
+      this.applyPlaybackRate();
       if (this.onBufferingChange && this.audioElement.readyState < 3) {
         this.onBufferingChange(true);
       }
@@ -271,6 +295,7 @@ class SukoonAudioEngine {
           return;
         }
         this.isPlaying = true;
+        this.applyPlaybackRate();
         this.audioElement.play().catch(e => console.warn(e));
         if (this.onStateChange) this.onStateChange(true, this.currentTrack);
       } else {
