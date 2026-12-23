@@ -824,6 +824,42 @@ body {
   height: 15px;
 }
 
+/* 10s Backward / Forward Skip Buttons */
+.btn-skip-control {
+  position: relative;
+}
+
+.btn-skip-control svg {
+  fill: none;
+  stroke: #FFFFFF;
+  width: 22px;
+  height: 22px;
+}
+
+.btn-nav-control-small.btn-skip-control svg {
+  width: 19px;
+  height: 19px;
+}
+
+.skip-sec-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #FFFFFF;
+  padding-top: 2px;
+  pointer-events: none;
+}
+
+.btn-nav-control-small .skip-sec-label {
+  font-size: 0.48rem;
+  padding-top: 2px;
+}
+
 /* Play Button Spec */
 .btn-play-glass {
   width: 62px;
@@ -2126,7 +2162,18 @@ body {
   }
 
   .player-nav-group {
-    gap: 12px;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .player-nav-group .btn-nav-control {
+    width: 38px;
+    height: 38px;
+  }
+
+  .player-nav-group .btn-play-glass {
+    width: 54px;
+    height: 54px;
   }
 
   .play-label-group {
@@ -2333,11 +2380,13 @@ body {
     grid-row: 2;
     width: 100%;
     max-width: none;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .sticky-playback-buttons {
-    gap: 6px;
+    gap: 10px;
+    justify-content: center;
   }
 
   .sticky-playback-buttons .btn-nav-control-small {
@@ -2345,12 +2394,18 @@ body {
     height: 32px;
   }
 
+  .sticky-playback-buttons .btn-nav-control-small.btn-skip-control svg {
+    width: 19px;
+    height: 19px;
+  }
+
   .sticky-playback-buttons .btn-play-glass {
-    width: 38px !important;
-    height: 38px !important;
+    width: 40px !important;
+    height: 40px !important;
   }
 
   .sticky-progress-wrap {
+    width: 100%;
     min-width: 0;
     gap: 8px;
   }
@@ -2363,7 +2418,7 @@ body {
   }
 
   .site-footer {
-    padding: 32px 16px 128px;
+    padding: 32px 16px 168px;
   }
 }
 

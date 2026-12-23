@@ -314,6 +314,10 @@
     stickyTimeReadout: document.getElementById('stickyTimeReadout'),
     btnStickyFav: document.getElementById('btnStickyFav'),
     btnStickyClose: document.getElementById('btnStickyClose'),
+    btnHeroRewind10: document.getElementById('btnHeroRewind10'),
+    btnHeroForward10: document.getElementById('btnHeroForward10'),
+    btnStickyRewind10: document.getElementById('btnStickyRewind10'),
+    btnStickyForward10: document.getElementById('btnStickyForward10'),
 
     // Modals
     loginModalOverlay: document.getElementById('loginModalOverlay'),
@@ -512,6 +516,14 @@
       updateTimeDisplay(0, newTrack.durationSec || 229);
       updatePlaybackUI(false, newTrack);
     }
+  }
+
+  function handleSkipSeconds(delta) {
+    const dur = getActiveDuration();
+    if (!Number.isFinite(dur) || dur <= 0) return;
+    const curr = Number.isFinite(engine.currentTime) ? engine.currentTime : 0;
+    const target = Math.max(0, Math.min(dur, curr + delta));
+    commitSeek(target / dur);
   }
 
   function handlePrevTrack() {
@@ -803,8 +815,14 @@
     if (elements.btnHeroPrev) {
       elements.btnHeroPrev.addEventListener('click', () => handlePrevTrack());
     }
+    if (elements.btnHeroRewind10) {
+      elements.btnHeroRewind10.addEventListener('click', () => handleSkipSeconds(-10));
+    }
     if (elements.btnHeroPlay) {
       elements.btnHeroPlay.addEventListener('click', () => handlePlayClick(state.currentTrack));
+    }
+    if (elements.btnHeroForward10) {
+      elements.btnHeroForward10.addEventListener('click', () => handleSkipSeconds(10));
     }
     if (elements.btnHeroNext) {
       elements.btnHeroNext.addEventListener('click', () => handleNextTrack());
@@ -819,18 +837,24 @@
     if (elements.btnStickyPrev) {
       elements.btnStickyPrev.addEventListener('click', () => handlePrevTrack());
     }
+    if (elements.btnStickyRewind10) {
+      elements.btnStickyRewind10.addEventListener('click', () => handleSkipSeconds(-10));
+    }
     if (elements.btnStickyPlay) {
       elements.btnStickyPlay.addEventListener('click', () => {
         if (engine.isPlaying) {
           engine.pauseTrack();
         } else {
-          if (!state.user) {
+          if (AUTH_ENABLED && !state.user) {
             openLoginModal();
           } else {
             engine.resumeTrack();
           }
         }
       });
+    }
+    if (elements.btnStickyForward10) {
+      elements.btnStickyForward10.addEventListener('click', () => handleSkipSeconds(10));
     }
     if (elements.btnStickyNext) {
       elements.btnStickyNext.addEventListener('click', () => handleNextTrack());
