@@ -286,6 +286,7 @@
     heroPlayLabel: document.getElementById('heroPlayLabel'),
     btnHeroFav: document.getElementById('btnHeroFav'),
     heroWaveBox: document.getElementById('heroWaveBox'),
+    heroProgressTrack: document.getElementById('heroProgressTrack'),
     heroWaveformCanvas: document.getElementById('heroWaveformCanvas'),
     heroScrubBar: document.getElementById('heroScrubBar'),
     heroScrubThumb: document.getElementById('heroScrubThumb'),
@@ -564,9 +565,9 @@
     if (elements.heroTimeTotal) elements.heroTimeTotal.textContent = formattedDur;
     if (elements.stickyTimeReadout) elements.stickyTimeReadout.textContent = `${formattedCurr} / ${formattedDur}`;
 
-    if (elements.heroWaveBox) {
-      elements.heroWaveBox.setAttribute('aria-valuenow', Math.round(clamped * 100));
-      elements.heroWaveBox.setAttribute('aria-valuetext', `${formattedCurr} of ${formattedDur}`);
+    if (elements.heroProgressTrack) {
+      elements.heroProgressTrack.setAttribute('aria-valuenow', Math.round(clamped * 100));
+      elements.heroProgressTrack.setAttribute('aria-valuetext', `${formattedCurr} of ${formattedDur}`);
     }
     if (elements.stickyProgressBar) {
       elements.stickyProgressBar.setAttribute('aria-valuenow', Math.round(clamped * 100));
@@ -596,9 +597,9 @@
     if (elements.heroTimeTotal) elements.heroTimeTotal.textContent = formattedDur;
     if (elements.stickyTimeReadout) elements.stickyTimeReadout.textContent = `${formattedCurr} / ${formattedDur}`;
 
-    if (elements.heroWaveBox) {
-      elements.heroWaveBox.setAttribute('aria-valuenow', Math.round(ratio));
-      elements.heroWaveBox.setAttribute('aria-valuetext', `${formattedCurr} of ${formattedDur}`);
+    if (elements.heroProgressTrack) {
+      elements.heroProgressTrack.setAttribute('aria-valuenow', Math.round(ratio));
+      elements.heroProgressTrack.setAttribute('aria-valuetext', `${formattedCurr} of ${formattedDur}`);
     }
     if (elements.stickyProgressBar) {
       elements.stickyProgressBar.setAttribute('aria-valuenow', Math.round(ratio));
@@ -650,7 +651,7 @@
         containerEl.setPointerCapture(e.pointerId);
       } catch (err) {}
 
-      if (elements.heroWaveBox) elements.heroWaveBox.classList.add('is-dragging');
+      if (elements.heroProgressTrack) elements.heroProgressTrack.classList.add('is-dragging');
       if (elements.stickyProgressBar) elements.stickyProgressBar.classList.add('is-dragging');
 
       scrubbingRatio = getRatioFromEvent(e);
@@ -674,7 +675,7 @@
       scrubbingRatio = getRatioFromEvent(e);
       commitSeek(scrubbingRatio);
 
-      if (elements.heroWaveBox) elements.heroWaveBox.classList.remove('is-dragging');
+      if (elements.heroProgressTrack) elements.heroProgressTrack.classList.remove('is-dragging');
       if (elements.stickyProgressBar) elements.stickyProgressBar.classList.remove('is-dragging');
 
       activeScrubberEl = null;
@@ -694,7 +695,7 @@
       scrubbingRatio = getRatioFromEvent(e);
       commitSeek(scrubbingRatio);
 
-      if (elements.heroWaveBox) elements.heroWaveBox.classList.remove('is-dragging');
+      if (elements.heroProgressTrack) elements.heroProgressTrack.classList.remove('is-dragging');
       if (elements.stickyProgressBar) elements.stickyProgressBar.classList.remove('is-dragging');
 
       activeScrubberEl = null;
@@ -849,7 +850,7 @@
     }
 
     // Draggable / Seekable Progress Bar Scrubbers
-    setupDraggableScrubber(elements.heroWaveBox);
+    setupDraggableScrubber(elements.heroProgressTrack);
     setupDraggableScrubber(elements.stickyProgressBar);
 
     // Modals

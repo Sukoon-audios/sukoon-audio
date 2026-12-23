@@ -634,19 +634,15 @@ body {
   max-width: 580px;
 }
 
-/* Waveform Visualizer Surface (Draggable & Seekable) */
+/* Waveform Visualizer Surface (Seeking restricted to timeline track only) */
 .waveform-container {
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
-  padding: 14px 18px 20px;
+  padding: 14px 18px 16px;
   margin-bottom: 24px;
-  cursor: pointer;
   position: relative;
   transition: var(--transition-smooth);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .waveform-container:hover {
@@ -654,10 +650,23 @@ body {
   background: rgba(0, 0, 0, 0.45);
 }
 
-.waveform-container:focus-visible,
+.hero-progress-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-progress-track:focus-visible,
 .sticky-progress-bar:focus-visible {
   outline: 2px solid var(--hot-red-glow);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .waveform-canvas {
@@ -668,10 +677,8 @@ body {
 }
 
 .waveform-scrub-bar {
-  position: absolute;
-  bottom: 7px;
-  left: 0;
-  height: 4px;
+  position: relative;
+  height: 100%;
   background: var(--bright-red);
   box-shadow: 0 0 10px var(--hot-red-glow);
   width: 0%;
@@ -680,7 +687,7 @@ body {
   pointer-events: none;
 }
 
-.waveform-container.is-dragging .waveform-scrub-bar,
+.hero-progress-track.is-dragging .waveform-scrub-bar,
 .sticky-progress-bar.is-dragging .sticky-progress-fill {
   transition: none !important;
 }
@@ -704,7 +711,7 @@ body {
   z-index: 5;
 }
 
-.waveform-container:hover .scrubber-thumb,
+.hero-progress-track:hover .scrubber-thumb,
 .sticky-progress-bar:hover .scrubber-thumb,
 .scrubber-thumb.is-dragging {
   transform: translateY(-50%) scale(1.2);
@@ -1640,12 +1647,12 @@ body {
   -webkit-user-select: none;
 }
 
-/* Generous interactive hit area on desktop & mobile */
+/* Tight interactive hit area on the timeline line itself */
 .sticky-progress-bar::before {
   content: '';
   position: absolute;
-  top: -12px;
-  bottom: -12px;
+  top: -4px;
+  bottom: -4px;
   left: 0;
   right: 0;
   z-index: 2;
