@@ -1198,7 +1198,9 @@
     `;
     elements.stickyPlayIcon.innerHTML = isPlaying ? stickyPauseSvg : stickyPlaySvg;
 
-    elements.heroPlayLabel.textContent = isPlaying ? 'Pause Experience' : 'Play Experience';
+    if (elements.heroPlayLabel) {
+      elements.heroPlayLabel.textContent = isPlaying ? 'Pause Experience' : 'Play Experience';
+    }
 
     // Sticky bar
     if (track) {
