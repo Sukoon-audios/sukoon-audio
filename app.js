@@ -142,6 +142,9 @@
     }
   ];
 
+  // --- FEATURE FLAG: Toggle login / playlist / profile features ---
+  const AUTH_ENABLED = false;
+
   // --- SUPABASE CONFIG (Publishable Client Key Only) ---
   const SUPABASE_URL = 'https://ecnaieyjjmvpooprirmo.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ChechNQX2Gme_CbIEVa1KA_Ti-ZNjSE';
@@ -189,6 +192,9 @@
   let supabaseSyncQueue = Promise.resolve();
 
   function syncUserToSupabase({ syncPlaylist = true, lastPlayedTrack = null } = {}) {
+    if (!AUTH_ENABLED) {
+      return Promise.resolve(null);
+    }
     supabaseSyncQueue = supabaseSyncQueue.then(async () => {
       if (!state.user || !state.user.email || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
         return null;
@@ -389,7 +395,8 @@
 
   // --- INITIALIZATION ---
   function init() {
-    const hasSavedSession = restoreSessionLocally();
+    document.body.classList.toggle('accounts-disabled', !AUTH_ENABLED);
+    const hasSavedSession = AUTH_ENABLED ? restoreSessionLocally() : false;
     engine.currentTrack = state.currentTrack;
     engine.duration = state.currentTrack.durationSec || 229;
     bindEvents();
@@ -476,7 +483,7 @@
     updateNavButtonsState();
 
     if (wasPlaying || forcePlay) {
-      if (!state.user) {
+      if (AUTH_ENABLED && !state.user) {
         if (!isSameTrack) {
           updateTimeDisplay(0, engine.duration);
         }
@@ -744,7 +751,7 @@
           if (engine.isPlaying) {
             engine.pauseTrack();
           } else {
-            if (!state.user) {
+            if (AUTH_ENABLED && !state.user) {
               openLoginModal();
             } else {
               engine.resumeTrack();
@@ -939,7 +946,7 @@
       state.queueSource = source;
     }
 
-    if (!state.user) {
+    if (AUTH_ENABLED && !state.user) {
       // User is logged-out: GATE PLAYBACK & SHOW GLASS LOGIN MODAL
       state.pendingPlayTrack = track;
       engine.preloadTrack(track);

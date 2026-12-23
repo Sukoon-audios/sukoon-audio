@@ -2483,3 +2483,24 @@ body {
 .btn-age-leave:hover {
   color: rgba(255, 255, 255, 0.85);
 }
+
+/* ==========================================================================
+   Temporary Flag: Accounts / Playlist / Save / Profile Hidden
+   Toggle AUTH_ENABLED in app.js and remove .accounts-disabled on <body>
+   ========================================================================== */
+
+body.accounts-disabled #btnOpenPlaylist,
+body.accounts-disabled #navAuthBtn,
+body.accounts-disabled #userProfileBadge,
+body.accounts-disabled #btnHeroFav,
+body.accounts-disabled #btnStickyFav,
+body.accounts-disabled .btn-card-fav,
+body.accounts-disabled #loginModalOverlay,
+body.accounts-disabled #playlistDrawerOverlay,
+body.accounts-disabled #profileDrawerOverlay {
+  display: none !important;
+}
+
+body.accounts-disabled #btnOpenSuggest .nav-link-label {
+  display: inline;
+}
